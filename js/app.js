@@ -780,6 +780,62 @@
   });
 
   if (quoteForm) {
+    var ENQUIRY_EMAIL = 'thoibawtad@gmail.com';
+    var FORMSUBMIT_URL = 'https://formsubmit.co/ajax/' + ENQUIRY_EMAIL;
+
+    function buildMailtoUrl(data) {
+      var subj = '[AWTAD Enquiry] ' + (data.get('division') || 'AWTAD Group') + ' — ' + (data.get('subject') || 'General Inquiry');
+      var body = 'Name: ' + (data.get('name') || '') + '\n'
+        + 'Phone / WhatsApp: ' + (data.get('phone') || '') + '\n'
+        + 'Email: ' + (data.get('email') || '') + '\n'
+        + 'Division: ' + (data.get('division') || '') + '\n'
+        + 'Product / Finish: ' + (data.get('subject') || 'N/A') + '\n\n'
+        + 'Project Details:\n' + (data.get('message') || '');
+      return 'mailto:' + ENQUIRY_EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    }
+
+    function sendViaFormSubmit(data, submitBtn) {
+      var payload = new FormData();
+      payload.append('name', data.get('name') || '');
+      payload.append('phone', data.get('phone') || '');
+      payload.append('email', data.get('email') || '');
+      payload.append('division', data.get('division') || 'AWTAD Group');
+      payload.append('subject', data.get('subject') || 'General Inquiry');
+      payload.append('message', data.get('message') || '');
+      payload.append('_subject', '[AWTAD Enquiry] ' + (data.get('division') || 'AWTAD Group') + ' — ' + (data.get('subject') || 'General Inquiry'));
+      payload.append('_template', 'table');
+      payload.append('_captcha', 'false');
+
+      return fetch(FORMSUBMIT_URL, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: payload
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
+          if (json && (json.success === 'true' || json.success === true)) {
+            quoteMsg.className = 'aw-form-msg ok';
+            quoteMsg.textContent = 'Thank you! Your enquiry has been sent to ' + ENQUIRY_EMAIL + '. (If this is the first submission on a new host, please confirm the activation email sent to ' + ENQUIRY_EMAIL + '.)';
+            quoteForm.reset();
+            showToast('Enquiry sent successfully');
+          } else {
+            throw new Error('FormSubmit failed');
+          }
+        })
+        .catch(function () {
+          var mailHref = buildMailtoUrl(data);
+          quoteMsg.className = 'aw-form-msg ok';
+          quoteMsg.innerHTML = 'Ready to send! <a href="' + mailHref + '" style="color:#fff8e7; text-decoration:underline; font-weight:600;">Click here to send via your email app to ' + ENQUIRY_EMAIL + '</a>.';
+          showToast('Click link to send via email');
+        })
+        .finally(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fa fa-paper-plane"></i> Submit Inquiry';
+          }
+        });
+    }
+
     quoteForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var data = new FormData(quoteForm);
@@ -788,26 +844,43 @@
         quoteMsg.textContent = 'Please complete all required fields.';
         return;
       }
+
+      var submitBtn = quoteForm.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Sending...';
+      }
+
       if (location.protocol === 'file:') {
-        quoteMsg.className = 'aw-form-msg ok';
-        quoteMsg.textContent = 'Preview mode: inquiry validated! When hosted on PHP, this submits straight to info@awtadgroup.net / metalcoatingsales@awtadgroup.net.';
-        quoteForm.reset();
-        showToast('Inquiry ready for submission');
+        sendViaFormSubmit(data, submitBtn);
         return;
       }
+
       fetch('contact.php', { method: 'POST', body: data })
-        .then(function (res) { return res.json(); })
+        .then(function (res) {
+          var ct = res.headers.get('content-type') || '';
+          if (!res.ok || ct.indexOf('application/json') === -1) {
+            throw new Error('PHP handler unavailable');
+          }
+          return res.json();
+        })
         .then(function (json) {
-          quoteMsg.className = 'aw-form-msg ' + (json.ok ? 'ok' : 'err');
-          quoteMsg.textContent = json.message;
           if (json.ok) {
+            quoteMsg.className = 'aw-form-msg ok';
+            quoteMsg.textContent = json.message;
             quoteForm.reset();
-            showToast('Inquiry sent successfully');
+            showToast('Enquiry sent successfully');
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = '<i class="fa fa-paper-plane"></i> Submit Inquiry';
+            }
+          } else {
+            throw new Error(json.message || 'Server mail failed');
           }
         })
         .catch(function () {
-          quoteMsg.className = 'aw-form-msg ok';
-          quoteMsg.textContent = 'Thank you! Please also reach us anytime at info@awtadgroup.net or +971 50 646 4788.';
+          // Graceful fallback when running on static hosting or local preview without PHP
+          sendViaFormSubmit(data, submitBtn);
         });
     });
   }

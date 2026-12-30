@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="awi-lock">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWTAD Group | The Work of Art &amp; Quality — 2002 to 2027</title>
+  <meta name="description" content="Founded in 2002 in Sharjah, UAE, AWTAD Group delivers premium aluminium doors, luxury kitchens, interior solutions, pergolas, automatic gates, and QUALICOAT powder &amp; wood-finish metal coating across 12 markets.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/awtad-favicon.svg">
+
+  <!-- Fonts matching awtadintl.com typography stack -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Marcellus&family=Readex+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome 4.7 matching awtadintl.com icon system -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =====================================================================
+       1. OPENING PRELOADER — 2002 → 2027 Journey (matches awtadintl.com)
+       ===================================================================== -->
+  <div id="awi-intro" role="dialog" aria-label="AWTAD 2002 to 2027 Journey Intro">
+    <div class="awi-flutes"></div>
+    <div class="awi-glow"></div>
+    <canvas id="awi-canvas"></canvas>
+
+    <div class="awi-top">
+      <img src="assets/images/awtad-group-logo-dark.svg" alt="AWTAD — The Work of Art and Quality" class="awi-logo">
+      <button type="button" id="awi-skip" class="awi-skip">Skip <i class="fa fa-angle-right"></i></button>
+    </div>
+
+    <div class="awi-quote">
+      <div class="awi-quote-ar">عمل فني وجودة</div>
+      <div class="awi-quote-en">&ldquo;Crafted Excellence, Harmonized&rdquo;</div>
+      <div class="awi-quote-ref">Sharjah, UAE &middot; Est. 2002</div>
+    </div>
+
+    <!-- Flanking medallions on wide screens -->
+    <aside class="awi-med l" aria-hidden="true">
+      <div class="awi-med-yr">2002</div>
+      <div class="awi-med-t">Our Beginning</div>
+      <div class="awi-med-s">A vision born in Sharjah</div>
+    </aside>
+    <aside class="awi-med r" aria-hidden="true">
+      <div class="awi-med-yr">2027</div>
+      <div class="awi-med-t">Our Milestone</div>
+      <div class="awi-med-s">A legacy continues</div>
+    </aside>
+
+    <!-- Central Dial & Rolling Year Stack -->
+    <div class="awi-center">
+      <div class="awi-dial">
+        <div class="awi-dial-ring"></div>
+        <div class="awi-dial-ring r2"></div>
+        <div class="awi-yrs" id="awi-yrs">
+          <div class="awi-yr-item awi-yr-active">2002</div>
+        </div>
+        <div class="awi-exc">25 Years of Excellence</div>
+        <div class="awi-tagline-intro">The Work of Art &amp; Quality</div>
+      </div>
+
+      <div class="awi-cnt">
+        <div class="awi-cnt-num" id="awi-cnt-num">0</div>
+        <div class="awi-cnt-lbl">Years of Trust &amp; Growth</div>
+      </div>
+    </div>
+
+    <div class="awi-bar">
+      <div class="awi-bar-meta">
+        <span>2002</span>
+        <strong>25 Years Journey &middot; 2002 &rarr; 2027</strong>
+        <span>2027</span>
+      </div>
+      <div class="awi-trk">
+        <div class="awi-trk-fill" id="awi-trk-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Mouse-Follow Canvas Reticle -->
+  <canvas id="awi-cur" aria-hidden="true"></canvas>
+
+  <!-- =====================================================================
+       2. FLOATING PILL HEADER
+       ===================================================================== -->
+  <header id="top">
+    <div class="aw-nav-inner">
+      <a href="#home" class="aw-brand" aria-label="AWTAD Group Home">
+        <img src="assets/images/awtad-group-logo.svg" alt="AWTAD — The Work of Art and Quality">
+      </a>
+
+      <nav class="aw-pill-nav" aria-label="Main navigation">
+        <a href="#home" class="aw-pill-link active"><span class="aw-pill-icon"><i class="fa fa-home"></i></span><span data-i18n="nav_home">Home</span></a>
+        <a href="#about" class="aw-pill-link"><span class="aw-pill-icon"><i class="fa fa-users"></i></span><span data-i18n="nav_about">About</span></a>
+        <a href="#subsidiaries" class="aw-pill-link"><span class="aw-pill-icon"><i class="fa fa-sitemap"></i></span><span data-i18n="nav_subs">Entities</span></a>
+        <a href="#products" class="aw-pill-link"><span class="aw-pill-icon"><i class="fa fa-th-large"></i></span><span data-i18n="nav_products">Products</span></a>
+        <a href="#finishes" class="aw-pill-link"><span class="aw-pill-icon"><i class="fa fa-paint-brush"></i></span><span data-i18n="nav_finishes">Finishes</span></a>
+        <a href="#contact" class="aw-pill-link"><span class="aw-pill-icon"><i class="fa fa-phone"></i></span><span data-i18n="nav_contact">Contact</span></a>
+      </nav>
+
+      <div class="aw-nav-actions">
+        <button type="button" class="aw-btn-nav-quote" data-open-quote data-division="AWTAD Metal Coating">
+          <i class="fa fa-paper-plane"></i>
+          <span data-i18n="nav_quote">Get Quote</span>
+        </button>
+        <button type="button" class="aw-lang-btn" data-toggle-lang aria-label="Switch language">
+          <i class="fa fa-globe"></i>
+          <span class="aw-lang-label">العربية</span>
+        </button>
+        <button type="button" class="aw-burger" id="aw-burger" aria-label="Open menu">
+          <i class="fa fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Offcanvas Drawer -->
+  <div class="aw-drawer-backdrop" id="aw-drawer-backdrop"></div>
+  <aside class="aw-drawer" id="aw-drawer" aria-hidden="true">
+    <div class="aw-drawer-head">
+      <img src="assets/images/awtad-group-logo-dark.svg" alt="AWTAD — The Work of Art and Quality">
+      <button type="button" class="aw-drawer-close" id="aw-drawer-close" aria-label="Close menu"><i class="fa fa-times"></i></button>
+    </div>
+    <nav class="aw-drawer-links">
+      <a href="#home"><i class="fa fa-home"></i> Home</a>
+      <a href="#about"><i class="fa fa-users"></i> About &amp; Founder</a>
+      <a href="#values"><i class="fa fa-diamond"></i> Vision &amp; Numbers</a>
+      <a href="#subsidiaries"><i class="fa fa-sitemap"></i> Subsidiaries</a>
+      <a href="#products"><i class="fa fa-th-large"></i> Products &amp; Works</a>
+      <a href="#finishes"><i class="fa fa-paint-brush"></i> Finish Studio</a>
+      <a href="#services"><i class="fa fa-wrench"></i> Services &amp; Process</a>
+      <a href="#contact"><i class="fa fa-map-marker"></i> Showrooms &amp; Contact</a>
+    </nav>
+    <div class="aw-drawer-foot">
+      <button type="button" class="aw-btn-gold" style="justify-content:center;" data-open-quote data-division="AWTAD Group">
+        <i class="fa fa-paper-plane"></i> Request a Quote
+      </button>
+      <button type="button" class="aw-replay-btn" style="justify-content:center;" data-replay-intro>
+        <i class="fa fa-repeat"></i> Replay 2002&rarr;2027 Intro
+      </button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       3. HERO SECTION
+       ===================================================================== -->
+  <section id="home" class="aw-hero">
+    <div class="aw-hero-bg" style="background-image:url('assets/images/hero-profiles.jpg');"></div>
+    <div class="aw-hero-overlay"></div>
+    <div class="aw-hero-ribs"></div>
+
+    <div class="aw-container aw-hero-body">
+      <div class="aw-eyebrow" data-i18n="hero_eyebrow">EST. 2002 &middot; SHARJAH, UAE &middot; 25 YEARS OF EXCELLENCE</div>
+      <h1 class="aw-hero-title">
+        <span data-i18n="hero_l1">Work of Art</span>
+        <span class="gold-line" data-i18n="hero_l2">engineered to endure</span>
+      </h1>
+      <p class="aw-hero-lead" data-i18n="hero_lead">
+        Founded in 2002 in Sharjah, AWTAD Group delivers bespoke aluminium doors, luxury kitchens, interior solutions, and QUALICOAT-standard metal coating across the UAE and 11 regional markets.
+      </p>
+
+      <div class="aw-hero-actions">
+        <a href="#products" class="aw-btn-pill aw-btn-hero-primary">
+          <span class="ic"><i class="fa fa-th-large"></i></span>
+          <span data-i18n="hero_cta">Explore our craft</span>
+          <i class="fa fa-arrow-right arr"></i>
+        </a>
+
+        <div class="aw-iso-badge">
+          <div class="aw-iso-seal"><i class="fa fa-shield"></i></div>
+          <div class="aw-iso-txt">
+            <strong>ISO 9001 &middot; 14001 &middot; 45001</strong>
+            <span data-i18n="hero_iso_sub">QUALICOAT Certified Finishing</span>
+          </div>
+        </div>
+
+        <button type="button" class="aw-replay-btn" data-replay-intro>
+          <i class="fa fa-play-circle"></i> <span data-i18n="hero_replay">Replay 2002&rarr;2027</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="aw-hero-year-seal" aria-hidden="true">
+      <span class="yrs">25</span>
+      <span class="sub" data-i18n="hero_seal_sub">Years Strong</span>
+      <span class="span" dir="ltr">2002 &ndash; 2027</span>
+    </div>
+
+    <div class="aw-stats-wrap">
+      <div class="aw-container aw-stats">
+        <div class="aw-stat">
+          <div class="aw-stat-num" dir="ltr">2002&ndash;2027</div>
+          <div class="aw-stat-lbl" data-i18n="stat_1">25 years of craftsmanship &amp; growth</div>
+        </div>
+        <div class="aw-stat">
+          <div class="aw-stat-num" dir="ltr">5k+</div>
+          <div class="aw-stat-lbl" data-i18n="stat_2">Satisfied regional &amp; VIP clients</div>
+        </div>
+        <div class="aw-stat">
+          <div class="aw-stat-num" dir="ltr">14,137 m&sup2;</div>
+          <div class="aw-stat-lbl" data-i18n="stat_3">Total factory land area in Sharjah</div>
+        </div>
+        <div class="aw-stat">
+          <div class="aw-stat-num" dir="ltr">05</div>
+          <div class="aw-stat-lbl" data-i18n="stat_4">Specialized group business entities</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. ABOUT & FOUNDER'S WORD
+       ===================================================================== -->
+  <section id="about" class="aw-section aw-bg-white">
+    <div class="aw-container aw-about-grid">
+      <div class="aw-js">
+        <div class="aw-eyebrow" data-i18n="about_eyebrow">WHO WE ARE &middot; 2002 &mdash; 2027</div>
+        <h2 class="aw-h2" data-i18n-html="about_title">Two decades of <span class="maroon">craftsmanship</span> &amp; regional trust</h2>
+        <p class="aw-lead">
+          Founded in 2002 in Sharjah, UAE, AWTAD Group has transformed into a diversified business specializing in aluminium doors, kitchens, interior solutions, and surface finishing services. With a strong manufacturing backbone and a customer-first approach, we serve real estate developers, interior design firms, private villas, and VIP clients.
+        </p>
+
+        <div class="aw-markets" aria-label="Operating markets">
+          <span class="aw-market-chip">UAE</span>
+          <span class="aw-market-chip">KSA</span>
+          <span class="aw-market-chip">Oman</span>
+          <span class="aw-market-chip">Qatar</span>
+          <span class="aw-market-chip">Kuwait</span>
+          <span class="aw-market-chip">Egypt</span>
+          <span class="aw-market-chip">Sudan</span>
+          <span class="aw-market-chip">Morocco</span>
+          <span class="aw-market-chip">Nigeria</span>
+          <span class="aw-market-chip">Niger</span>
+          <span class="aw-market-chip">Uganda</span>
+          <span class="aw-market-chip">Angola</span>
+        </div>
+
+        <div class="aw-pillars">
+          <div class="aw-pillar">
+            <h4>Custom Design</h4>
+            <p>Bespoke solutions tailored precisely to each client&rsquo;s architectural vision.</p>
+          </div>
+          <div class="aw-pillar">
+            <h4>One-Stop Solution</h4>
+            <p>From design &amp; fabrication to coating, installation &amp; after-sales support.</p>
+          </div>
+          <div class="aw-pillar">
+            <h4>Affordable Luxury</h4>
+            <p>Elegant, cost-effective craftsmanship engineered for enduring beauty.</p>
+          </div>
+        </div>
+
+        <div class="aw-iso-row">
+          <span class="aw-iso-tag"><i class="fa fa-certificate"></i> ISO 9001</span>
+          <span class="aw-iso-tag"><i class="fa fa-leaf"></i> ISO 14001</span>
+          <span class="aw-iso-tag"><i class="fa fa-shield"></i> ISO 45001</span>
+          <span class="aw-iso-tag"><i class="fa fa-check-circle"></i> QUALICOAT</span>
+        </div>
+      </div>
+
+      <div class="aw-founder-card aw-js aw-delay-2">
+        <div class="aw-quote-mark">&ldquo;</div>
+        <h3 class="aw-founder-headline">Crafted Excellence, Harmonized</h3>
+        <p class="aw-founder-quote">
+          AWTAD was built on the belief that quality and creativity should go hand in hand. From our beginnings in Sharjah to our presence across the region, our vision has remained the same: to build durable, beautiful, and innovative solutions that enrich everyday living.
+        </p>
+        <div class="aw-founder-sig">
+          <div class="aw-founder-monogram">NA</div>
+          <div>
+            <strong>Nasir Musabeh Ahmed Saif Alteneiji</strong>
+            <span>Founder&rsquo;s Word &middot; AWTAD Group</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. VISION, MISSION, VALUES & AWTAD IN NUMBERS
+       ===================================================================== -->
+  <section id="values" class="aw-section aw-bg-dark aw-fluted">
+    <div class="aw-container">
+      <div class="aw-js">
+        <div class="aw-eyebrow">BUSINESS AIMS &amp; KEY STRENGTHS</div>
+        <h2 class="aw-h2">A clear vision built on <span class="gold">uncompromising values</span></h2>
+      </div>
+
+      <div class="aw-vm-grid">
+        <div class="aw-vm-card aw-js aw-delay-1">
+          <div class="aw-vm-icon"><i class="fa fa-eye"></i></div>
+          <h3>Our Vision</h3>
+          <p>Becoming the region&rsquo;s most trusted provider of innovative aluminium, kitchen, and interior solutions.</p>
+        </div>
+        <div class="aw-vm-card aw-js aw-delay-2">
+          <div class="aw-vm-icon"><i class="fa fa-compass"></i></div>
+          <h3>Our Mission</h3>
+          <p>Leading to deliver high-quality, sustainable, and customizable living spaces.</p>
+        </div>
+      </div>
+
+      <div class="aw-values-row aw-js aw-delay-2">
+        <div class="aw-value-tile">
+          <i class="fa fa-handshake-o"></i>
+          <h4>Trust &amp; Reliability</h4>
+          <p>Projects delivered on every promise with consistency and integrity.</p>
+        </div>
+        <div class="aw-value-tile">
+          <i class="fa fa-bolt"></i>
+          <h4>Innovation &amp; Modernity</h4>
+          <p>Embracing new technologies and designs to stay ahead.</p>
+        </div>
+        <div class="aw-value-tile">
+          <i class="fa fa-leaf"></i>
+          <h4>Sustainability</h4>
+          <p>We build with a conscience, ensuring eco-friendly solutions.</p>
+        </div>
+        <div class="aw-value-tile">
+          <i class="fa fa-diamond"></i>
+          <h4>Craftsmanship &amp; Precision</h4>
+          <p>Every detail reflects our dedication to lasting excellence.</p>
+        </div>
+        <div class="aw-value-tile">
+          <i class="fa fa-star"></i>
+          <h4>Client-Centric Service</h4>
+          <p>Our clients&rsquo; vision drives everything we design &amp; build.</p>
+        </div>
+      </div>
+
+      <div class="aw-numbers-box aw-js aw-delay-3">
+        <div class="aw-numbers-head">
+          <h3>AWTAD in Numbers</h3>
+          <span>Verified Group Profile &middot; 2002 &rarr; 2027</span>
+        </div>
+        <div class="aw-numbers-grid">
+          <div class="aw-num-cell">
+            <div class="n" data-count="2002">2002</div>
+            <div class="t">Year of establishment in Sharjah, UAE</div>
+          </div>
+          <div class="aw-num-cell">
+            <div class="n" data-count="5" data-pad="2">05</div>
+            <div class="t">Specialized business entities</div>
+          </div>
+          <div class="aw-num-cell">
+            <div class="n" data-count="5" data-suffix="k+">5k+</div>
+            <div class="t">Satisfied residential &amp; commercial clients</div>
+          </div>
+          <div class="aw-num-cell">
+            <div class="n" data-count="4593.48" data-decimals="2">4593.48</div>
+            <div class="t">Active factory working areas</div>
+          </div>
+          <div class="aw-num-cell">
+            <div class="n" data-count="160" data-suffix="+">160+</div>
+            <div class="t">Engineers, craftsmen &amp; dedicated staff</div>
+          </div>
+          <div class="aw-num-cell">
+            <div class="n" data-count="8" data-pad="2">08</div>
+            <div class="t">Trucks, pickups &amp; forklifts for logistics</div>
+          </div>
+          <div class="aw-num-cell">
+            <div class="n" data-count="35" data-suffix="+">35+</div>
+            <div class="t">Independent in-house machinery lines</div>
+          </div>
+          <div class="aw-num-cell">
+            <div class="n" data-count="14137" data-comma data-suffix=" m²">14,137 m&sup2;</div>
+            <div class="t">Total factory land area for mega projects</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. SUBSIDIARIES INTERACTIVE SHOWCASE
+       ===================================================================== -->
+  <section id="subsidiaries" class="aw-section aw-bg-ivory">
+    <div class="aw-container">
+      <div class="aw-js">
+        <div class="aw-eyebrow" data-i18n="subs_eyebrow">GROUP ENTITIES</div>
+        <h2 class="aw-h2" data-i18n-html="subs_title">Five specialized entities, <span class="maroon">one unified standard</span></h2>
+        <p class="aw-lead">All entities operate under AWTAD Kitchens Furniture Fix. &amp; Metallic Const. Ind., encompassing manufacturing, trading, showrooms, and specialized surface finishing.</p>
+      </div>
+
+      <div class="aw-sub-tabs aw-js aw-delay-1" role="tablist" aria-label="AWTAD Group Subsidiaries">
+        <button type="button" class="aw-sub-tab active" data-sub="coating">
+          <i class="fa fa-paint-brush"></i> AWTAD Metal Coating <span class="badge-star">Featured</span>
+        </button>
+        <button type="button" class="aw-sub-tab" data-sub="furniture">
+          <i class="fa fa-industry"></i> Kitchens Furniture Fix. &amp; Metallic
+        </button>
+        <button type="button" class="aw-sub-tab" data-sub="kitchens">
+          <i class="fa fa-cutlery"></i> AWTAD Kitchens
+        </button>
+        <button type="button" class="aw-sub-tab" data-sub="trading">
+          <i class="fa fa-building-o"></i> Trading Establishment
+        </button>
+        <button type="button" class="aw-sub-tab" data-sub="khaleej">
+          <i class="fa fa-columns"></i> AWTAD Al Khaleej
+        </button>
+      </div>
+
+      <div class="aw-sub-panel aw-js aw-delay-2" id="aw-sub-panel">
+        <div class="aw-sub-media">
+          <img id="aw-sub-img" src="assets/images/logo_plce.jpeg" alt="AWTAD Metal Coating">
+          <span class="aw-sub-badge-overlay" id="aw-sub-badge">QUALICOAT Certified Line</span>
+        </div>
+        <div class="aw-sub-content">
+          <div class="aw-sub-idx" id="aw-sub-idx">01 / 05 &middot; FLAGSHIP FINISHING DIVISION</div>
+          <h3 id="aw-sub-title">AWTAD Metal Coating</h3>
+          <p id="aw-sub-desc">Specialized coating services for aluminium profiles and wooden finishes. Powered by chemical pre-treatment tanks, automatic Gema powder application, and sublimation wood-grain lines built for regional durability.</p>
+          <ul class="aw-sub-list" id="aw-sub-list">
+            <li><i class="fa fa-check"></i><span>40+ wood grain patterns and RAL / architectural colour combinations</span></li>
+            <li><i class="fa fa-check"></i><span>Automated Gema electrostatic powder coating &amp; chemical pre-treatment</span></li>
+            <li><i class="fa fa-check"></i><span>Rigorous micron thickness testing (60–120 &mu;m) under QUALICOAT standards</span></li>
+            <li><i class="fa fa-check"></i><span>Serving megaprojects, fabricators, and villas across Sharjah &amp; the UAE</span></li>
+          </ul>
+          <div>
+            <button type="button" class="aw-btn-gold" id="aw-sub-cta" data-open-quote data-division="AWTAD Metal Coating">
+              Inquire with this division <i class="fa fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. SELECTED PRODUCTS & PORTFOLIO CAROUSEL (.aw-showcase)
+       ===================================================================== -->
+  <section id="products" class="aw-section aw-bg-dark aw-fluted">
+    <div class="aw-container">
+      <div class="aw-showcase-top aw-js">
+        <div>
+          <div class="aw-eyebrow" data-i18n="prod_eyebrow">SELECTED WORK &amp; PRODUCT LINES</div>
+          <h2 class="aw-h2" data-i18n-html="prod_title">Signature collections <span class="gold">crafted in-house</span></h2>
+        </div>
+        <div class="aw-showcase-stats">
+          <div class="aw-sc-stat"><strong>07</strong><span>Showcase lines</span></div>
+          <div class="aw-sc-stat"><strong>40+</strong><span>Coating finishes</span></div>
+          <div class="aw-sc-stat"><strong>12</strong><span>Export markets</span></div>
+        </div>
+      </div>
+
+      <div class="aw-mq-controls-row aw-js aw-delay-1">
+        <div class="aw-filter-pills">
+          <button type="button" class="aw-filter-pill active" data-filter="all">All</button>
+          <button type="button" class="aw-filter-pill" data-filter="coating">Metal Coating</button>
+          <button type="button" class="aw-filter-pill" data-filter="kitchens">Kitchens</button>
+          <button type="button" class="aw-filter-pill" data-filter="doors">Doors &amp; Windows</button>
+          <button type="button" class="aw-filter-pill" data-filter="interiors">Interiors</button>
+          <button type="button" class="aw-filter-pill" data-filter="gates">Pergolas &amp; Gates</button>
+        </div>
+        <div class="aw-mq-arrows">
+          <button type="button" class="aw-mq-btn" id="aw-mq-prev" aria-label="Scroll previous"><i class="fa fa-angle-left"></i></button>
+          <button type="button" class="aw-mq-btn" id="aw-mq-next" aria-label="Scroll next"><i class="fa fa-angle-right"></i></button>
+        </div>
+      </div>
+
+      <div class="aw-mq aw-js aw-delay-2" id="aw-mq" aria-label="Product showcase carousel"></div>
+
+      <div class="aw-mq-foot">
+        <div class="aw-mq-bar-wrap"><div class="aw-mq-bar" id="aw-mq-bar"></div></div>
+        <button type="button" class="aw-btn-gold" data-open-quote data-division="AWTAD Group" data-subject="Full Product Catalogue Request">
+          Request full specification book <i class="fa fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. INTERACTIVE 40+ POWDER COATING & WOOD GRAIN FINISH STUDIO
+       ===================================================================== -->
+  <section id="finishes" class="aw-section aw-bg-obsidian">
+    <div class="aw-container">
+      <div class="aw-js">
+        <div class="aw-eyebrow" data-i18n="fin_eyebrow">INTERACTIVE FINISH STUDIO</div>
+        <h2 class="aw-h2" data-i18n-html="fin_title">Explore <span class="gold">40+ powder coat</span> &amp; wood-grain finishes</h2>
+        <p class="aw-lead">Move your mouse across the sample panel to inspect the metallic sheen and grain depth. Every batch is chemically pre-treated and cured to QUALICOAT architectural standards.</p>
+      </div>
+
+      <div class="aw-finish-grid">
+        <div class="aw-finish-stage aw-js aw-delay-1">
+          <div class="aw-swatch-preview" id="aw-swatch-preview">
+            <div class="aw-swatch-grain"></div>
+            <div class="aw-swatch-sheen" id="aw-swatch-sheen"></div>
+            <div class="aw-swatch-preview-label">
+              <strong id="aw-sw-name">Royal Champagne Gold</strong>
+              <span id="aw-sw-code">AW-G01</span>
+            </div>
+          </div>
+
+          <div class="aw-finish-specs">
+            <div class="aw-fspec">
+              <small>Finish Type</small>
+              <strong id="aw-sw-type">Metallic Powder Coat</strong>
+            </div>
+            <div class="aw-fspec">
+              <small>Thickness</small>
+              <strong id="aw-sw-micron">80–100 &mu;m</strong>
+            </div>
+            <div class="aw-fspec">
+              <small>Compliance</small>
+              <strong id="aw-sw-grade">QUALICOAT Class 2</strong>
+            </div>
+          </div>
+
+          <button type="button" class="aw-btn-gold" id="aw-sw-quote" style="width:100%; justify-content:center;" data-open-quote data-division="AWTAD Metal Coating">
+            <i class="fa fa-cube"></i> Request Sample Swatch
+          </button>
+        </div>
+
+        <div class="aw-js aw-delay-2">
+          <div class="aw-filter-pills">
+            <button type="button" class="aw-filter-pill active" data-swgroup="all">All Finishes</button>
+            <button type="button" class="aw-filter-pill" data-swgroup="metal">Luxury Metals</button>
+            <button type="button" class="aw-filter-pill" data-swgroup="maroon">Maroon &amp; Dark Grey</button>
+            <button type="button" class="aw-filter-pill" data-swgroup="wood">Wood Grain</button>
+          </div>
+          <div class="aw-swatch-tiles" id="aw-swatch-tiles"></div>
+
+          <div class="aw-finish-photo">
+            <img src="assets/images/finishes-swatches.jpg" alt="AWTAD architectural metal and wood-grain finish samples" loading="lazy">
+            <span>Actual Sharjah Studio Samples</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       9. SERVICES & 4-STEP PROCESS (White)
+       ===================================================================== -->
+  <section id="services" class="aw-section aw-bg-white">
+    <div class="aw-container">
+      <div class="aw-js">
+        <div class="aw-eyebrow" data-i18n="srv_eyebrow">CAPABILITIES &amp; SERVICES</div>
+        <h2 class="aw-h2" data-i18n-html="srv_title">End-to-end <span class="maroon">in-house</span> execution</h2>
+        <p class="aw-lead">Complete control of design, fabrication, finishing, installation, and ongoing care ensures consistency and timely delivery on every project.</p>
+      </div>
+
+      <div class="aw-services-grid">
+        <div class="aw-service-card aw-js aw-delay-1">
+          <div class="aw-srv-top"><div class="aw-srv-icon"><i class="fa fa-industry"></i></div><span class="aw-srv-num">01</span></div>
+          <h3>In-House Manufacturing</h3>
+          <p>Complete control of production for reliable precision and speed.</p>
+          <ul>
+            <li>Own facilities for precision &amp; QA</li>
+            <li>Timely production without dependence</li>
+            <li>Flexible for project-specific needs</li>
+          </ul>
+        </div>
+        <div class="aw-service-card aw-js aw-delay-2">
+          <div class="aw-srv-top"><div class="aw-srv-icon"><i class="fa fa-pencil-square-o"></i></div><span class="aw-srv-num">02</span></div>
+          <h3>Custom Design &amp; Engineering</h3>
+          <p>Bespoke solutions balancing creativity and structural integrity.</p>
+          <ul>
+            <li>Tailored concepts for your vision</li>
+            <li>Technical precision to execution</li>
+            <li>Dedicated 4-member design team</li>
+          </ul>
+        </div>
+        <div class="aw-service-card aw-js aw-delay-3">
+          <div class="aw-srv-top"><div class="aw-srv-icon"><i class="fa fa-wrench"></i></div><span class="aw-srv-num">03</span></div>
+          <h3>Installation &amp; Support</h3>
+          <p>Expert service extending well beyond factory delivery.</p>
+          <ul>
+            <li>Fitting by skilled technicians</li>
+            <li>Seamless integration &amp; finish</li>
+            <li>After-sales support &amp; maintenance</li>
+          </ul>
+        </div>
+        <div class="aw-service-card aw-js aw-delay-4">
+          <div class="aw-srv-top"><div class="aw-srv-icon"><i class="fa fa-tasks"></i></div><span class="aw-srv-num">04</span></div>
+          <h3>Project Management</h3>
+          <p>End-to-end coordination engineered for on-time handover.</p>
+          <ul>
+            <li>Clear communication &amp; tracking</li>
+            <li>Strict QC checks at every stage</li>
+            <li>Efficient bulk resource planning</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="aw-process-wrap aw-js">
+        <div class="aw-eyebrow">HOW WE WORK</div>
+        <h2 class="aw-h2" style="font-size:clamp(1.7rem,2.7vw,2.35rem);">Four precision steps from brief to handover</h2>
+        <div class="aw-steps">
+          <div class="aw-step">
+            <h4>Understand</h4>
+            <p>Consultation, site survey, and architectural requirements aligned with your space and budget.</p>
+          </div>
+          <div class="aw-step">
+            <h4>Engineer</h4>
+            <p>Custom CAD detailing, structural selection, and finish colour/texture approvals.</p>
+          </div>
+          <div class="aw-step">
+            <h4>Manufacture &amp; Coat</h4>
+            <p>In-house CNC fabrication, chemical pre-treatment, Gema coating &amp; ISO quality testing.</p>
+          </div>
+          <div class="aw-step">
+            <h4>Install &amp; Hand Over</h4>
+            <p>Dedicated fleet delivery, professional fitting, final inspection &amp; ongoing care.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       10. TEAM, FUTURE OUTLOOK & SUSTAINABILITY
+       ===================================================================== -->
+  <section id="future" class="aw-section aw-bg-dark aw-fluted">
+    <div class="aw-container">
+      <div class="aw-js">
+        <div class="aw-eyebrow">PEOPLE &amp; PRECISION</div>
+        <h2 class="aw-h2">The <span class="gold">160+ specialists</span> behind every finish</h2>
+      </div>
+
+      <div class="aw-team-grid">
+        <div class="aw-team-card aw-js aw-delay-1">
+          <img src="assets/images/factory-line.jpg" alt="AWTAD Executive and Production" loading="lazy">
+          <div class="aw-team-body">
+            <h4>Executive &amp; Management</h4>
+            <p>Strategic leadership with decades in manufacturing, trading, and construction driving long-term regional growth.</p>
+          </div>
+        </div>
+        <div class="aw-team-card aw-js aw-delay-2">
+          <img src="assets/images/booth.jpg" alt="Technical and Production Team" loading="lazy">
+          <div class="aw-team-body">
+            <h4>Technical &amp; Production Team</h4>
+            <p>Engineers, designers, and craftsmen turning blueprints into flawless aluminium fabrication and coating.</p>
+          </div>
+        </div>
+        <div class="aw-team-card aw-js aw-delay-3">
+          <img src="assets/images/qc.jpg" alt="Quality and Compliance Team" loading="lazy">
+          <div class="aw-team-body">
+            <h4>Quality &amp; Compliance</h4>
+            <p>Dedicated specialists enforcing ISO 9001/14001/45001 and QUALICOAT benchmarks across every batch.</p>
+          </div>
+        </div>
+        <div class="aw-team-card aw-js aw-delay-4">
+          <img src="assets/images/line.jpg" alt="Commercial and Support Functions" loading="lazy">
+          <div class="aw-team-body">
+            <h4>Commercial &amp; Support</h4>
+            <p>Dynamic client relations, procurement, and fleet logistics keeping every delivery transparent and punctual.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="aw-outlook-grid aw-js aw-delay-2">
+        <div class="aw-outlook-panel">
+          <div class="aw-eyebrow">FUTURE OUTLOOK</div>
+          <h3>Growth Toward 2027 &amp; Beyond</h3>
+          <span class="sub">&ldquo;Distinct Design, Everywhere&rdquo;</span>
+          <ul class="aw-check-list">
+            <li><i class="fa fa-angle-double-right"></i><span>Enhancing operational efficiency with next-generation manufacturing technologies.</span></li>
+            <li><i class="fa fa-angle-double-right"></i><span>Diversifying our product portfolio with advanced architectural finishes and designs.</span></li>
+            <li><i class="fa fa-angle-double-right"></i><span>Building stronger brand recognition through strategic partnerships with global leaders.</span></li>
+            <li><i class="fa fa-angle-double-right"></i><span>Planned regional expansion strengthening our teams in Saudi Arabia &amp; Qatar.</span></li>
+          </ul>
+        </div>
+        <div class="aw-outlook-panel alt">
+          <div class="aw-eyebrow">SUSTAINABILITY FACTOR</div>
+          <h3>Aligned with Dubai&rsquo;s 2030 Vision</h3>
+          <span class="sub">Eco-conscious engineering built into every project</span>
+          <ul class="aw-check-list">
+            <li><i class="fa fa-leaf"></i><span><strong>Energy Efficiency</strong> &mdash; Smart systems engineered to reduce long-term energy consumption.</span></li>
+            <li><i class="fa fa-leaf"></i><span><strong>Responsible Materials</strong> &mdash; Eco-conscious sourcing and low-impact powder &amp; wood finishes.</span></li>
+            <li><i class="fa fa-leaf"></i><span><strong>Sustainable Construction</strong> &mdash; Minimizing waste and maximizing resource efficiency.</span></li>
+            <li><i class="fa fa-leaf"></i><span><strong>Future-Ready Design</strong> &mdash; Adaptable, durable solutions built to serve communities for decades.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       11. CLIENTS & GLOBAL BRAND PARTNERS MARQUEE
+       ===================================================================== -->
+  <section id="clients" class="aw-section aw-bg-ivory">
+    <div class="aw-container">
+      <div class="aw-js">
+        <div class="aw-eyebrow" data-i18n="clients_eyebrow">CLIENTS &amp; GLOBAL PARTNERS</div>
+        <h2 class="aw-h2" data-i18n-html="clients_title">Trusted alongside <span class="maroon">world-leading brands</span></h2>
+        <p class="aw-lead">AWTAD&rsquo;s strong reputation is supported by collaborations with leading global coating, extrusion, machinery, glass, and appliance manufacturers.</p>
+      </div>
+    </div>
+    <div class="aw-logo-wrap" aria-label="Global partner brands marquee">
+      <div class="aw-logo-strip" id="aw-marquee-1"></div>
+      <div class="aw-logo-strip rev" id="aw-marquee-2"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       12. SHOWROOMS & FACTORIES CONTACT HUB
+       ===================================================================== -->
+  <section id="contact" class="aw-section aw-bg-dark aw-fluted">
+    <div class="aw-container">
+      <div class="aw-js">
+        <div class="aw-eyebrow" data-i18n="loc_eyebrow">SHOWROOMS &amp; FACTORIES</div>
+        <h2 class="aw-h2" data-i18n-html="loc_title">Visit our UAE <span class="gold">factories &amp; showrooms</span></h2>
+      </div>
+
+      <div class="aw-loc-grid aw-js aw-delay-1">
+        <div class="aw-loc-list" role="tablist" aria-label="AWTAD UAE Locations">
+          <button type="button" class="aw-loc-item active" data-loc="0">
+            <div><strong>Head Office &amp; Factories</strong><span>Bin Rasheed 3 Al Baghayeh, Sharjah</span></div>
+            <i class="fa fa-chevron-right"></i>
+          </button>
+          <button type="button" class="aw-loc-item" data-loc="1">
+            <div><strong>AWTAD Metal Coating</strong><span>Bin Rasheed 3 Al Bathayeh, Sharjah</span></div>
+            <i class="fa fa-chevron-right"></i>
+          </button>
+          <button type="button" class="aw-loc-item" data-loc="2">
+            <div><strong>Showroom &mdash; Sharjah</strong><span>Industrial Area 12, Sharjah</span></div>
+            <i class="fa fa-chevron-right"></i>
+          </button>
+          <button type="button" class="aw-loc-item" data-loc="3">
+            <div><strong>Showroom &mdash; Dubai</strong><span>Building Materials Mall, Al Warsan 3</span></div>
+            <i class="fa fa-chevron-right"></i>
+          </button>
+          <button type="button" class="aw-loc-item" data-loc="4">
+            <div><strong>Showroom &mdash; Abu Dhabi</strong><span>9th Street Al Danah E-11, Abu Dhabi</span></div>
+            <i class="fa fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="aw-loc-detail">
+          <div>
+            <span class="aw-loc-detail-tag" id="aw-loc-tag">Head Office &amp; Factories</span>
+            <h3 id="aw-loc-title">AWTAD Group &mdash; Sharjah HQ</h3>
+            <div class="aw-loc-rows">
+              <div class="aw-loc-row">
+                <div class="ic"><i class="fa fa-map-marker"></i></div>
+                <div><small>Address</small><p id="aw-loc-addr">Bin Rasheed 3 Al Baghayeh, Sharjah, UAE</p></div>
+              </div>
+              <div class="aw-loc-row">
+                <div class="ic"><i class="fa fa-phone"></i></div>
+                <div><small id="aw-loc-phone-lbl">Telephone</small>
+                  <a id="aw-loc-tel" href="tel:+97165385999">+971 6 538 5999</a>
+                  <a id="aw-loc-mob" href="#" style="display:none;"></a>
+                </div>
+              </div>
+              <div class="aw-loc-row">
+                <div class="ic"><i class="fa fa-envelope"></i></div>
+                <div><small>Email</small><a id="aw-loc-email" href="mailto:info@awtadgroup.net">info@awtadgroup.net</a></div>
+              </div>
+              <div class="aw-loc-row">
+                <div class="ic"><i class="fa fa-globe"></i></div>
+                <div><small>Website</small><a id="aw-loc-web" href="https://www.awtaduae.com/" target="_blank" rel="noopener">www.awtaduae.com</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="aw-loc-actions">
+            <button type="button" class="aw-btn-gold" id="aw-loc-quote" data-open-quote data-division="AWTAD Group">
+              <i class="fa fa-paper-plane"></i> Send Inquiry
+            </button>
+            <a href="https://wa.me/971544464928" target="_blank" rel="noopener" class="aw-btn-dark" id="aw-loc-wa" style="display:none;">
+              <i class="fa fa-whatsapp"></i> WhatsApp
+            </a>
+            <button type="button" class="aw-btn-dark" id="aw-loc-copy" data-copy="">
+              <i class="fa fa-copy"></i> Copy Address
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       13. MAROON-TO-GOLD CALL TO ACTION BANNER
+       ===================================================================== -->
+  <section class="aw-cta-banner">
+    <div class="aw-container aw-cta-inner">
+      <div>
+        <h2>Experience craftsmanship up close. Visit our showrooms today!</h2>
+        <p>Planning a villa, tower, kitchen, or bulk aluminium coating project? Speak directly with our Sharjah engineers and receive a tailored specification quote.</p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <button type="button" class="aw-btn-dark" data-open-quote data-division="AWTAD Metal Coating">
+          Request a Quote <i class="fa fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       14. FOOTER
+       ===================================================================== -->
+  <footer id="bottom">
+    <div class="aw-container aw-footer-grid">
+      <div>
+        <img src="assets/images/awtad-group-logo-dark.svg" alt="AWTAD — The Work of Art and Quality" class="aw-footer-logo">
+        <p class="aw-footer-about">
+          Work of Art &amp; Quality since 2002. Diversified manufacturing, kitchens, aluminium doors &amp; windows, interiors, and QUALICOAT-standard metal coating headquartered in Sharjah, UAE.
+        </p>
+        <div class="aw-footer-reg">ISO 9001 &middot; ISO 14001 &middot; ISO 45001 &middot; QUALICOAT</div>
+      </div>
+
+      <div>
+        <h4>Navigation</h4>
+        <ul class="aw-footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About &amp; Founder</a></li>
+          <li><a href="#values">Vision &amp; Numbers</a></li>
+          <li><a href="#subsidiaries">Subsidiaries</a></li>
+          <li><a href="#finishes">Finish Studio</a></li>
+          <li><button type="button" data-replay-intro><i class="fa fa-repeat"></i> Replay 2002&rarr;2027 Intro</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Divisions &amp; Products</h4>
+        <ul class="aw-footer-links">
+          <li><a href="#products">Powder &amp; Wood Coating</a></li>
+          <li><a href="#products">Premium Kitchens</a></li>
+          <li><a href="#products">Doors &amp; Windows</a></li>
+          <li><a href="#products">Wash Counters &amp; Wardrobes</a></li>
+          <li><a href="#products">Pergolas &amp; Metallic Gates</a></li>
+          <li><a href="#services">In-House Services</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Head Office</h4>
+        <ul class="aw-footer-links">
+          <li><a href="tel:+97165385999"><i class="fa fa-phone"></i> +971 6 538 5999</a></li>
+          <li><a href="tel:+971506464788"><i class="fa fa-mobile"></i> +971 50 646 4788 (Coating)</a></li>
+          <li><a href="mailto:info@awtadgroup.net"><i class="fa fa-envelope"></i> info@awtadgroup.net</a></li>
+          <li><a href="mailto:metalcoatingsales@awtadgroup.net"><i class="fa fa-envelope-o"></i> metalcoatingsales@awtadgroup.net</a></li>
+          <li><a href="https://www.awtaduae.com/" target="_blank" rel="noopener"><i class="fa fa-globe"></i> www.awtaduae.com</a></li>
+          <li><span style="color:rgba(255,255,255,0.65); font-size:0.86rem;"><i class="fa fa-map-marker"></i> Bin Rasheed 3 Al Baghayeh, Sharjah, UAE</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="aw-footer-bottom">
+      <div class="aw-container aw-footer-bottom-inner">
+        <span>Copyright &copy; 2002&ndash;2027 <strong>AWTAD Group</strong> &amp; <strong>AWTAD Metal Coating</strong>. All rights reserved.</span>
+        <span><a href="https://www.awtaduae.com/" target="_blank" rel="noopener" style="color:var(--aw-gold-light);">www.awtaduae.com</a> &middot; Sharjah, UAE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div class="aw-modal-backdrop" id="aw-detail-backdrop" role="dialog" aria-modal="true" aria-label="Product Details">
+    <div class="aw-modal">
+      <button type="button" class="aw-modal-close" id="aw-detail-close" aria-label="Close"><i class="fa fa-times"></i></button>
+      <div class="aw-detail-grid">
+        <img id="aw-det-img" src="assets/images/booth.jpg" alt="" class="aw-detail-img">
+        <div class="aw-detail-body">
+          <div class="aw-eyebrow" id="aw-det-cat">AW-01</div>
+          <h3 id="aw-det-title">Product Title</h3>
+          <p id="aw-det-summary"></p>
+          <ul class="aw-detail-specs" id="aw-det-specs"></ul>
+          <button type="button" class="aw-btn-gold" id="aw-det-quote" data-open-quote data-division="AWTAD Group">
+            <i class="fa fa-paper-plane"></i> Request Quote for This Solution
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote / Inquiry Modal -->
+  <div class="aw-modal-backdrop" id="aw-quote-backdrop" role="dialog" aria-modal="true" aria-label="Request a Quote">
+    <div class="aw-modal aw-quote-modal">
+      <button type="button" class="aw-modal-close" id="aw-quote-close" aria-label="Close"><i class="fa fa-times"></i></button>
+      <div class="aw-eyebrow">DIRECT INQUIRY</div>
+      <h3 style="font-family:var(--aw-head); font-size:1.7rem; margin:0 0 6px;">Request a tailored quotation</h3>
+      <p style="margin:0; color:rgba(255,255,255,0.72); font-size:0.9rem;">Our Sharjah engineering &amp; sales team responds promptly across all divisions.</p>
+
+      <form id="aw-quote-form" class="aw-form-grid">
+        <div class="aw-field">
+          <label for="qf-name">Full Name *</label>
+          <input id="qf-name" name="name" type="text" required placeholder="Your name">
+        </div>
+        <div class="aw-field">
+          <label for="qf-phone">Phone / WhatsApp *</label>
+          <input id="qf-phone" name="phone" type="tel" required placeholder="+971 5X XXX XXXX">
+        </div>
+        <div class="aw-field">
+          <label for="qf-email">Email *</label>
+          <input id="qf-email" name="email" type="email" required placeholder="you@company.com">
+        </div>
+        <div class="aw-field">
+          <label for="qf-division">Division</label>
+          <select id="qf-division" name="division">
+            <option>AWTAD Metal Coating</option>
+            <option>AWTAD Group</option>
+            <option>AWTAD Kitchens Furniture Fix. &amp; Metallic Const. Ind.</option>
+            <option>AWTAD Kitchens</option>
+            <option>AWTAD Trading Establishment</option>
+            <option>AWTAD Al Khaleej</option>
+          </select>
+        </div>
+        <div class="aw-field full">
+          <label for="qf-subject">Product / Finish Reference</label>
+          <input id="qf-subject" name="subject" type="text" placeholder="e.g. Royal Champagne Gold (AW-G01) or DH-85 Door">
+        </div>
+        <div class="aw-field full">
+          <label for="qf-message">Project Details *</label>
+          <textarea id="qf-message" name="message" rows="3" required placeholder="Share approximate quantities, profile dimensions, location, or timeline..."></textarea>
+        </div>
+        <div class="aw-field full">
+          <button type="submit" class="aw-btn-gold" style="width:100%; justify-content:center;">
+            <i class="fa fa-paper-plane"></i> Submit Inquiry
+          </button>
+          <div class="aw-form-msg" id="aw-form-msg"></div>
+        </div>
+      </form>
+      <p class="aw-form-note">Direct desk: <strong>info@awtadgroup.net</strong> &middot; Coating desk: <strong>metalcoatingsales@awtadgroup.net</strong></p>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/971506464788?text=Hello%20AWTAD%20Group%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener" class="aw-wa-float" aria-label="Chat on WhatsApp">
+    <i class="fa fa-whatsapp"></i>
+  </a>
+
+  <!-- Toast -->
+  <div class="aw-toast" id="aw-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/intro.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

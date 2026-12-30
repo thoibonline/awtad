@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 168" role="img" aria-label="AWTAD - The Work of Art and Quality">
+  <defs>
+    <linearGradient id="greyBevel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#56575C"/>
+      <stop offset="100%" stop-color="#323338"/>
+    </linearGradient>
+    <linearGradient id="maroonAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C91E34"/>
+      <stop offset="55%" stop-color="#9A1324"/>
+      <stop offset="100%" stop-color="#6B0C18"/>
+    </linearGradient>
+    <linearGradient id="maroonBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#760E1C"/>
+      <stop offset="50%" stop-color="#AA1629"/>
+      <stop offset="100%" stop-color="#760E1C"/>
+    </linearGradient>
+    <filter id="softShadow" x="-3%" y="-5%" width="106%" height="116%">
+      <feDropShadow dx="1" dy="2" stdDeviation="1.4" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#softShadow)">
+    <!-- A (left) -->
+    <polygon points="8,108 55,10 64,10 17,108" fill="url(#greyBevel)"/>
+    <polygon points="59,10 80,10 129,108 106,108 69,32 32,108 21,108" fill="url(#greyBevel)"/>
+    <polygon points="35,96 48,69 84,69 97,96" fill="url(#maroonAccent)"/>
+
+    <!-- W -->
+    <polygon points="116,10 138,10 162,74 174,50 186,74 236,10 258,10 204,108 186,108 174,85 162,108 144,108" fill="url(#greyBevel)"/>
+    <polygon points="178,10 223,10 204,40 159,40" fill="url(#maroonAccent)"/>
+
+    <!-- T -->
+    <path d="M262,10 H356 V31 H320 V108 H298 V31 H262 Z" fill="url(#greyBevel)"/>
+
+    <!-- A (right) -->
+    <polygon points="351,108 398,10 407,10 360,108" fill="url(#greyBevel)"/>
+    <polygon points="402,10 423,10 472,108 449,108 412,32 375,108 364,108" fill="url(#greyBevel)"/>
+    <polygon points="378,96 391,69 427,69 440,96" fill="url(#maroonAccent)"/>
+
+    <!-- D -->
+    <path d="M490,10 H540 C578,10 603,30 603,59 C603,88 578,108 540,108 H490 Z M512,30 V88 H538 C563,88 579,77 579,59 C579,41 563,30 538,30 Z" fill="url(#greyBevel)"/>
+  </g>
+
+  <!-- Crisp legible tagline bar -->
+  <rect x="8" y="122" width="595" height="36" rx="2.5" fill="url(#maroonBar)"/>
+  <line x1="8" y1="122" x2="603" y2="122" stroke="#D8BA75" stroke-width="1.6" opacity="0.75"/>
+  <text x="305.5" y="147" text-anchor="middle" font-family="'Space Grotesk','Segoe UI',sans-serif" font-size="20" font-weight="700" letter-spacing="6.2" fill="#FFFFFF">THE WORK OF ART AND QUALITY</text>
+</svg>

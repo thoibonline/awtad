@@ -20,62 +20,142 @@
 <body>
 
   <!-- =====================================================================
-       1. OPENING PRELOADER — 2002 → 2027 Journey (matches awtadintl.com)
+       1. OPENING PRELOADER — 2002 → 2027 Dubai & UAE Living Artwork Journey
        ===================================================================== -->
-  <div id="awi-intro" role="dialog" aria-label="AWTAD 2002 to 2027 Journey Intro">
-    <div class="awi-flutes"></div>
-    <div class="awi-glow"></div>
-    <canvas id="awi-canvas"></canvas>
+  <div id="awi-intro" role="dialog" aria-modal="true" aria-label="AWTAD 2002 to 2027 UAE Transformation Intro">
+    <!-- 4 Pixel-Locked Artwork Layers (Sheikh Zayed Rd Corridor) -->
+    <div class="awi-stage" aria-hidden="true">
+      <div class="awi-layer" id="awi-layer-2002" style="background-image:url('assets/images/intro/dubai-2002.jpg'); opacity:1;"></div>
+      <div class="awi-layer" id="awi-layer-2010" style="background-image:url('assets/images/intro/dubai-2010.jpg'); opacity:0;"></div>
+      <div class="awi-layer" id="awi-layer-2022" style="background-image:url('assets/images/intro/dubai-2022.jpg'); opacity:0;"></div>
+      <div class="awi-layer" id="awi-layer-2027" style="background-image:url('assets/images/intro/dubai-2027.jpg'); opacity:0;"></div>
+    </div>
 
+    <!-- Atmospheric Lighting, Readability Scrims & Hairline Frame -->
+    <div class="awi-atmosphere" id="awi-atmosphere" aria-hidden="true"></div>
+    <div class="awi-scrim" aria-hidden="true"></div>
+    <div class="awi-grain" aria-hidden="true"></div>
+    <div class="awi-frame" aria-hidden="true"></div>
+
+    <!-- Top Brand Header & Controls -->
     <div class="awi-top">
       <img src="assets/images/awtad-group-logo-dark.svg" alt="AWTAD — The Work of Art and Quality" class="awi-logo">
-      <button type="button" id="awi-skip" class="awi-skip">Skip <i class="fa fa-angle-right"></i></button>
-    </div>
-
-    <div class="awi-quote">
-      <div class="awi-quote-ar">عمل فني وجودة</div>
-      <div class="awi-quote-en">&ldquo;Crafted Excellence, Harmonized&rdquo;</div>
-      <div class="awi-quote-ref">Sharjah, UAE &middot; Est. 2002</div>
-    </div>
-
-    <!-- Flanking medallions on wide screens -->
-    <aside class="awi-med l" aria-hidden="true">
-      <div class="awi-med-yr">2002</div>
-      <div class="awi-med-t">Our Beginning</div>
-      <div class="awi-med-s">A vision born in Sharjah</div>
-    </aside>
-    <aside class="awi-med r" aria-hidden="true">
-      <div class="awi-med-yr">2027</div>
-      <div class="awi-med-t">Our Milestone</div>
-      <div class="awi-med-s">A legacy continues</div>
-    </aside>
-
-    <!-- Central Dial & Rolling Year Stack -->
-    <div class="awi-center">
-      <div class="awi-dial">
-        <div class="awi-dial-ring"></div>
-        <div class="awi-dial-ring r2"></div>
-        <div class="awi-yrs" id="awi-yrs">
-          <div class="awi-yr-item awi-yr-active">2002</div>
+      <div class="awi-top-right">
+        <div class="awi-quote-inline">
+          <span class="awi-quote-ar">عمل فني وجودة</span>
+          <span class="awi-quote-ref" id="awi-origin-ref">Sharjah &middot; UAE</span>
         </div>
-        <div class="awi-exc">25 Years of Excellence</div>
-        <div class="awi-tagline-intro">The Work of Art &amp; Quality</div>
-      </div>
-
-      <div class="awi-cnt">
-        <div class="awi-cnt-num" id="awi-cnt-num">0</div>
-        <div class="awi-cnt-lbl">Years of Trust &amp; Growth</div>
+        <button type="button" id="awi-play-toggle" class="awi-play-toggle" aria-label="Pause timeline">
+          <i class="fa fa-pause" id="awi-play-icon" aria-hidden="true"></i>
+          <span id="awi-play-label">Pause</span>
+        </button>
+        <button type="button" id="awi-skip" class="awi-skip">
+          <span id="awi-skip-label">Skip</span> <i class="fa fa-angle-right" aria-hidden="true"></i>
+        </button>
       </div>
     </div>
 
-    <div class="awi-bar">
-      <div class="awi-bar-meta">
-        <span>2002</span>
-        <strong>25 Years Journey &middot; 2002 &rarr; 2027</strong>
-        <span>2027</span>
+    <!-- Landmark Pins Layer (auto-aligned to exact 16:9 cover rect on desktop/tablet) -->
+    <div class="awi-pin-stage" id="awi-pin-stage" aria-hidden="true">
+      <!-- 2002 -->
+      <div class="awi-pin" data-era="0" style="left:25%; top:35%;">
+        <span class="awi-pin-dot"></span>
+        <div class="awi-pin-card">
+          <strong data-pin-title="0a">Emirates Towers</strong>
+          <span data-pin-sub="0a">Early Sheikh Zayed Rd corridor</span>
+        </div>
       </div>
-      <div class="awi-trk">
-        <div class="awi-trk-fill" id="awi-trk-fill"></div>
+      <div class="awi-pin awi-pin-left" data-era="0" style="left:77%; top:47%;">
+        <span class="awi-pin-dot"></span>
+        <div class="awi-pin-card">
+          <strong data-pin-title="0b">Burj Al Arab</strong>
+          <span data-pin-sub="0b">Iconic Arabian Gulf coast</span>
+        </div>
+      </div>
+
+      <!-- 2010 -->
+      <div class="awi-pin" data-era="1" style="left:35.5%; top:27%;">
+        <span class="awi-pin-dot"></span>
+        <div class="awi-pin-card">
+          <strong data-pin-title="1a">Burj Khalifa &middot; 2010</strong>
+          <span data-pin-sub="1a">World&rsquo;s tallest architectural milestone</span>
+        </div>
+      </div>
+      <div class="awi-pin" data-era="1" style="left:58%; top:60%;">
+        <span class="awi-pin-dot"></span>
+        <div class="awi-pin-card">
+          <strong data-pin-title="1b">Dubai Metro Red Line</strong>
+          <span data-pin-sub="1b">Expanded highway &amp; transit spine</span>
+        </div>
+      </div>
+
+      <!-- 2022 -->
+      <div class="awi-pin" data-era="2" style="left:34.5%; top:52%;">
+        <span class="awi-pin-dot"></span>
+        <div class="awi-pin-card">
+          <strong data-pin-title="2a">Museum of the Future &middot; 2022</strong>
+          <span data-pin-sub="2a">Architectural &amp; innovation landmark</span>
+        </div>
+      </div>
+      <div class="awi-pin" data-era="2" style="left:63%; top:43%;">
+        <span class="awi-pin-dot"></span>
+        <div class="awi-pin-card">
+          <strong data-pin-title="2b">Global Crossroads</strong>
+          <span data-pin-sub="2b">Expo 2020 legacy skyline</span>
+        </div>
+      </div>
+
+      <!-- 2027 -->
+      <div class="awi-pin" data-era="3" style="left:11%; top:54%;">
+        <span class="awi-pin-dot"></span>
+        <div class="awi-pin-card">
+          <strong data-pin-title="3a">Sustainable Facades</strong>
+          <span data-pin-sub="3a">Green terraces &amp; bronze finishes</span>
+        </div>
+      </div>
+      <div class="awi-pin" data-era="3" style="left:45%; top:71%;">
+        <span class="awi-pin-dot"></span>
+        <div class="awi-pin-card">
+          <strong data-pin-title="3b">Dubai 2030 Vision Ready</strong>
+          <span data-pin-sub="3b">Smart parkways &amp; pedestrian links</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Editorial Story & Interactive Timeline Scrubber -->
+    <div class="awi-bottom">
+      <div class="awi-meta-row">
+        <div class="awi-year-anchor">
+          <div class="awi-year-num" id="awi-year-num">2002</div>
+          <div class="awi-era-copy">
+            <div class="awi-era-kicker" id="awi-era-kicker">Chapter I &middot; Desert Horizon</div>
+            <div class="awi-era-title" id="awi-era-title">Foundations in the Desert</div>
+            <div class="awi-era-sub" id="awi-era-sub">Modest roads, open sand dunes &amp; the dawn of a modern UAE.</div>
+          </div>
+        </div>
+
+        <aside class="awi-milestone-card" aria-live="polite">
+          <div class="awi-milestone-tag" id="awi-milestone-tag">UAE &amp; AWTAD Milestone</div>
+          <p class="awi-milestone-uae" id="awi-milestone-uae">Free-zone growth, Emirates Towers &amp; early Sheikh Zayed Road frame a rising regional hub.</p>
+          <p class="awi-milestone-awtad" id="awi-milestone-awtad">2002: AWTAD Group founded in Sharjah &mdash; a vision of art &amp; quality begins.</p>
+        </aside>
+      </div>
+
+      <div class="awi-timeline">
+        <div class="awi-trk">
+          <div class="awi-trk-fill" id="awi-trk-fill"></div>
+          <span class="awi-tick is-reached" id="awi-tick-0" style="inset-inline-start:0%;"></span>
+          <span class="awi-tick" id="awi-tick-1" style="inset-inline-start:32%;"></span>
+          <span class="awi-tick" id="awi-tick-2" style="inset-inline-start:80%;"></span>
+          <span class="awi-tick" id="awi-tick-3" style="inset-inline-start:100%;"></span>
+          <input type="range" id="awi-scrubber" class="awi-scrubber" min="0" max="1000" value="0" aria-label="Scrub UAE transformation timeline from 2002 to 2027">
+        </div>
+        <div class="awi-bar-meta">
+          <button type="button" class="awi-yr-btn awi-yr-start is-active" data-awi-jump="0" style="inset-inline-start:0%;">2002</button>
+          <button type="button" class="awi-yr-btn" data-awi-jump="0.32" style="inset-inline-start:32%;">2010</button>
+          <button type="button" class="awi-yr-btn" data-awi-jump="0.80" style="inset-inline-start:80%;">2022</button>
+          <button type="button" class="awi-yr-btn awi-yr-end" data-awi-jump="1" style="inset-inline-start:100%;">2027</button>
+        </div>
       </div>
     </div>
   </div>
